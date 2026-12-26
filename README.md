@@ -154,7 +154,7 @@ All addresses start with `http://localhost:8080/api/v1`. Paged lists return 10 i
 | GET, DELETE | `/doctors/{id}` | Read or delete one doctor |
 | GET, POST | `/appointments` | List (paged) or create appointments |
 | GET, DELETE | `/appointments/{id}` | Read or delete one appointment |
-| GET, POST | `/bills` | List (paged) or create bills |
+| GET, POST | `/bills` | List (paged) or create bills. Create returns `404` if the patient or doctor does not exist |
 | GET | `/bills/patient/{patientId}` | All bills of one patient |
 | GET, DELETE | `/bills/{id}` | Read or delete one bill |
 

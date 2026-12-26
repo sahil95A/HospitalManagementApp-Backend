@@ -1,14 +1,16 @@
 package org.example.hospitalmanagementapp.Controllers;
 
+import jakarta.persistence.EntityNotFoundException;
 import org.example.hospitalmanagementapp.Dtos.BillRequestDto;
-import org.example.hospitalmanagementapp.Dtos.BillResponseDto;
 import org.example.hospitalmanagementapp.Models.Bill;
 import org.example.hospitalmanagementapp.Services.BillService;
 import org.springframework.data.domain.Page;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -40,8 +42,13 @@ public class BillController {
     }
 
     @PostMapping
-    public ResponseEntity<BillResponseDto> createBill(@RequestBody BillRequestDto billRequestDto){
-        return ResponseEntity.ok(billService.createBill(billRequestDto));
+    public ResponseEntity<?> createBill(@RequestBody BillRequestDto billRequestDto){
+        try {
+            return ResponseEntity.ok(billService.createBill(billRequestDto));
+        } catch (EntityNotFoundException e) {
+            // The patient or the doctor does not exist, so no bill was saved
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", e.getMessage()));
+        }
     }
 
     @DeleteMapping("/{id}")
