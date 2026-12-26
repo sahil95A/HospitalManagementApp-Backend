@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -33,9 +34,9 @@ public class BillController {
     }
 
     @GetMapping("/patient/{patientId}")
-    public ResponseEntity<Bill> findBillByPatientId(@PathVariable Long patientId) {
-        Optional<Bill> bill = billService.findBillByPatientId(patientId);
-        return bill.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
+    public ResponseEntity<List<Bill>> findBillsByPatientId(@PathVariable Long patientId) {
+        Optional<List<Bill>> bills = billService.findBillsByPatientId(patientId);
+        return bills.map(ResponseEntity::ok).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping
@@ -46,6 +47,6 @@ public class BillController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteBillById(@PathVariable Long id){
         billService.deleteBillById(id);
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.noContent().build();
     }
 }

@@ -20,6 +20,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -39,6 +40,15 @@ class PatientControllerTest {
         patientRepository = mock(PatientRepository.class);
         PatientController controller = new PatientController(new PatientService(patientRepository));
         mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
+    }
+
+    @Test
+    void createSavesTheGender() throws Exception {
+        when(patientRepository.save(any(Patient.class))).thenAnswer(call -> call.getArgument(0));
+
+        mockMvc.perform(post("/api/v1/patients").contentType(MediaType.APPLICATION_JSON).content(NEW_VALUES))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.gender").value("F"));
     }
 
     @Test

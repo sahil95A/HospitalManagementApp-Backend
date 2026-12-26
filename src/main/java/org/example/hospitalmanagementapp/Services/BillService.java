@@ -13,10 +13,11 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
 
-import java.awt.print.Pageable;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -36,17 +37,20 @@ public class BillService {
     }
 
     public Page<Bill> findAllBills(int page, int size){
-        Pageable pageable = (Pageable) PageRequest.of(page, size);
-        return billRepository.findAll((org.springframework.data.domain.Pageable) pageable);
+        Pageable pageable = PageRequest.of(page, size);
+        return billRepository.findAll(pageable);
     }
 
     public Optional<Bill> getBillById(Long billId){
         return billRepository.findById(billId);
     }
 
-    public Optional<Bill> findBillByPatientId(Long patientId){
-        Optional<Patient> p = patientRepository.findById(patientId);
-        return billRepository.findById(p.get().getId());
+    // A patient can have many bills. Empty means the patient does not exist.
+    public Optional<List<Bill>> findBillsByPatientId(Long patientId){
+        if (!patientRepository.existsById(patientId)){
+            return Optional.empty();
+        }
+        return Optional.of(billRepository.findByPatientId(patientId));
     }
     public BillResponseDto createBill(@RequestBody BillRequestDto billRequestDto){
         try {
