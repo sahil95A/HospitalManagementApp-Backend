@@ -61,34 +61,21 @@ public class PatientService {
     }
 
     public void deletePatientbyId(Long id){
-
-        try {
-            patientRepository.deleteById(id);
-        }catch (Exception e) {
-            System.out.println("error occured: " + e.getMessage());
-            logger.error("An error occured while deleting a patient by id : "+ id + e.getMessage());
-        }
+        patientRepository.deleteById(id);
     }
-    public Patient updatePatient(Long id, Patient updatedPatient){
-        try {
-            Optional<Patient> existingPatient = patientRepository.findById(id);
-            if (existingPatient.isPresent()){
-                Patient p = existingPatient.get();
-                updatedPatient.setName(p.getName());
-                updatedPatient.setAge(p.getAge());
-                updatedPatient.setGender(p.getGender());
-                updatedPatient.setPhoneNum(p.getPhoneNum());
-                return patientRepository.save(updatedPatient);
-            }else {
-                logger.error("Error updating the patient with id {}"+ id);
-                return null;
-            }
-        } catch (Exception e) {
-            System.out.println("error" + e.getMessage());
-            logger.error("Error updating patient by id"+ e.getMessage());
-            return null;
-        }
 
+    public Optional<Patient> updatePatient(Long id, PatientDto patientDto){
+        Optional<Patient> existingPatient = patientRepository.findById(id);
+        if (existingPatient.isEmpty()){
+            return Optional.empty();
+        }
+        // Copy the new values from the request onto the saved patient
+        Patient patient = existingPatient.get();
+        patient.setName(patientDto.getName());
+        patient.setAge(patientDto.getAge());
+        patient.setGender(patientDto.getGender());
+        patient.setPhoneNum(patientDto.getPhoneNum());
+        return Optional.of(patientRepository.save(patient));
     }
 
 
