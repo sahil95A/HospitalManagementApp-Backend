@@ -64,13 +64,7 @@ public class DoctorService {
     }
 
     public void deleteDoctorById(Long id){
-        try {
-            doctorRepository.deleteById(id);
-        }catch (Exception e) {
-            System.out.println("error occured: " + e.getMessage());
-            logger.error("An error occured while deleating doctor by id: "+ id + e.getMessage());
-
-        }
+        doctorRepository.deleteById(id);
     }
 
 

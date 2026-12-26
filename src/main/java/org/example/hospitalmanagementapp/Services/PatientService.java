@@ -50,7 +50,7 @@ public class PatientService {
             patient.setName(patientDto.getName());
             patient.setAge(patientDto.getAge());
             patient.setPhoneNum(patientDto.getPhoneNum());
-            patient.setGender(patient.getGender());
+            patient.setGender(patientDto.getGender());
             return patientRepository.save(patient);
         }catch (Exception e) {
             System.out.println("error occured: " + e.getMessage());

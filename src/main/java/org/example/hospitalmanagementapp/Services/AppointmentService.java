@@ -94,12 +94,6 @@ public class AppointmentService {
 
 
     public void deleteAppointmentById(Long id) {
-        try {
-            appointmentRepository.deleteById(id);
-        } catch (Exception e) {
-            System.out.println("error occured: " + e.getMessage());
-            logger.error("An error occured : " + e.getMessage());
-        }
-
+        appointmentRepository.deleteById(id);
     }
 }

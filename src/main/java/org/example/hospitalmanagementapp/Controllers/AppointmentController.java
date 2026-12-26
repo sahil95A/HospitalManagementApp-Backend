@@ -43,7 +43,7 @@ public class AppointmentController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteAppointmentById(@PathVariable Long id){
         appointmentService.deleteAppointmentById(id);
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.noContent().build();
     }
 
 }

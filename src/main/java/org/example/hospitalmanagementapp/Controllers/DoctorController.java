@@ -5,12 +5,15 @@ import org.example.hospitalmanagementapp.Models.Doctor;
 import org.example.hospitalmanagementapp.Repositories.DoctorRepository;
 import org.example.hospitalmanagementapp.Services.DoctorService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import org.springframework.data.domain.Pageable;
+import java.util.Map;
 import java.util.Optional;
 
 @RestController
@@ -44,9 +47,15 @@ public class DoctorController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteDoctorById(@PathVariable Long id){
-        doctorService.deleteDoctorById(id);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<?> deleteDoctorById(@PathVariable Long id){
+        try {
+            doctorService.deleteDoctorById(id);
+            return ResponseEntity.noContent().build();
+        } catch (DataIntegrityViolationException e) {
+            // MySQL refused the delete, because a bill or an appointment still points to this doctor
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(Map.of("message", "Doctor " + id + " cannot be deleted because they still have bills or appointments"));
+        }
     }
 
 }
